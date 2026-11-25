@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Employee Management System</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- Dashboard -->
+        <div class="dashboard-cards">
+            <div class="card">
+                <h2>Total Employees</h2>
+                <p id="totalEmployees">0</p>
+            </div>
+        </div>
+
+        <!-- Employee Form -->
+        <div class="form-container">
+
+            <h2>Add Employee</h2>
+
+            <form id="employeeForm">
+
+                <label>Employee Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter employee name"
+                    required
+                >
+
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email"
+                    required
+                >
+
+                <label>Mobile Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10 digit mobile number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    required
+                >
+
+                <label>Department</label>
+                <input
+                    type="text"
+                    id="department"
+                    placeholder="Enter department"
+                    required
+                >
+
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Salary</label>
+                <input
+                    type="number"
+                    id="salary"
+                    placeholder="Enter salary"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Add Employee</button>
+
+            </form>
+        </div>
+
+        <!-- Employee List -->
+        <div class="table-container">
+
+            <h2>Employee List</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search employee..."
+            >
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Gender</th>
+                        <th>Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeTable">
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
