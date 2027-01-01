@@ -7,8 +7,6 @@ const searchInput = document.getElementById("searchInput");
 
 let employeesList = [];
 
-// 1. GET ALL EMPLOYEES
-
 async function getEmployees() {
     try {
         const response = await fetch(API_URL);
@@ -24,9 +22,6 @@ async function getEmployees() {
         console.log("Error:", error);
     }
 }
-
-
-// 2. DISPLAY EMPLOYEES
 
 function displayEmployees(employees) {
 
@@ -69,8 +64,6 @@ function displayEmployees(employees) {
 }
 
 
-// 3. ADD EMPLOYEE
-
 employeeForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -92,23 +85,16 @@ employeeForm.addEventListener("submit", async (event) => {
     };
 
 
-    // NAME VALIDATION
-
     if (!/^[A-Z][a-zA-Z ]*$/.test(employeeData.name)) {
         alert("Name must start with a capital letter");
         return;
     }
 
 
-    // EMAIL VALIDATION
-
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(employeeData.email)) {
         alert("Please enter a valid email");
         return;
     }
-
-
-    // MOBILE VALIDATION
 
     if (!/^[0-9]{10}$/.test(employeeData.phone)) {
         alert("Enter only 10 digit mobile number");
@@ -116,23 +102,18 @@ employeeForm.addEventListener("submit", async (event) => {
     }
 
 
-    // DEPARTMENT VALIDATION
-
     if (!/^[a-zA-Z ]+$/.test(employeeData.department)) {
         alert("Department must contain only letters");
         return;
     }
 
 
-    // GENDER VALIDATION
 
     if (!employeeData.gender) {
         alert("Please select gender");
         return;
     }
 
-
-    // SALARY VALIDATION
 
     if (!Number.isFinite(employeeData.salary) || employeeData.salary <= 0) {
         alert("Please enter a valid salary");
@@ -179,7 +160,6 @@ employeeForm.addEventListener("submit", async (event) => {
 });
 
 
-// 4. EDIT EMPLOYEE
 
 async function editEmployee(id) {
 
@@ -281,8 +261,6 @@ async function editEmployee(id) {
 }
 
 
-// 5. DELETE EMPLOYEE
-
 async function deleteEmployee(id) {
 
     const confirmDelete = confirm(
@@ -320,8 +298,6 @@ async function deleteEmployee(id) {
 }
 
 
-// 6. SEARCH EMPLOYEE
-
 searchInput.addEventListener("input", () => {
 
     const searchValue = searchInput.value.toLowerCase().trim();
@@ -345,8 +321,5 @@ searchInput.addEventListener("input", () => {
     displayEmployees(filteredEmployees);
 
 });
-
-
-// 7. LOAD EMPLOYEES WHEN PAGE OPENS
 
 getEmployees();
